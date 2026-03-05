@@ -1,0 +1,102 @@
+{
+    "validCredentials": {
+        "admin": {
+            "email": "admin@shophub.com",
+            "password": "admin123",
+            "displayName": "Admin User",
+            "role": "admin"
+        },
+        "user": {
+            "email": "user@example.com",
+            "password": "user123",
+            "displayName": "User",
+            "role": "user"
+        },
+        "guest": {
+            "email": "guest@demo.com",
+            "password": "guest123",
+            "displayName": "Guest User",
+            "role": "guest"
+        }
+    },
+    "invalidCredentials": [
+        {
+            "description": "wrong email and wrong password",
+            "email": "wrong@email.com",
+            "password": "wrongpassword",
+            "expectedError": "Invalid email or password"
+        },
+        {
+            "description": "valid email with wrong password",
+            "email": "admin@shophub.com",
+            "password": "wrongpassword",
+            "expectedError": "Invalid email or password"
+        },
+        {
+            "description": "wrong email with valid password",
+            "email": "nonexistent@shophub.com",
+            "password": "admin123",
+            "expectedError": "Invalid email or password"
+        },
+        {
+            "description": "SQL injection attempt in email",
+            "email": "admin@shophub.com' OR '1'='1",
+            "password": "admin123",
+            "expectedError": "Invalid email or password"
+        },
+        {
+            "description": "email with extra spaces",
+            "email": " admin@shophub.com ",
+            "password": "admin123",
+            "expectedError": "Invalid email or password"
+        }
+    ],
+    "emptyFields": {
+        "emptyBoth": {
+            "email": "",
+            "password": ""
+        },
+        "emptyEmail": {
+            "email": "",
+            "password": "admin123"
+        },
+        "emptyPassword": {
+            "email": "admin@shophub.com",
+            "password": ""
+        }
+    },
+    "invalidEmailFormats": [
+        {
+            "description": "email without @ symbol",
+            "email": "invalidemail",
+            "password": "password123"
+        },
+        {
+            "description": "email without domain",
+            "email": "user@",
+            "password": "password123"
+        },
+        {
+            "description": "email with spaces",
+            "email": "user @example.com",
+            "password": "password123"
+        }
+    ],
+    "boundaryTests": {
+        "shortPassword": {
+            "email": "admin@shophub.com",
+            "password": "ab",
+            "expectedError": "Invalid email or password"
+        },
+        "longEmail": {
+            "email": "verylongemailaddressthatkeepsgoingandgoingandgoing@extremelylongdomainname.com",
+            "password": "password123",
+            "expectedError": "Invalid email or password"
+        },
+        "specialCharsPassword": {
+            "email": "admin@shophub.com",
+            "password": "!@#$%^&*()",
+            "expectedError": "Invalid email or password"
+        }
+    }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "shophub-pro-playwright-automation",
+  "version": "1.0.0",
+  "description": "E2E UI automation framework for ShopHub Pro using Playwright with JavaScript",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:chromium": "npx playwright test --project=chromium",
+    "test:firefox": "npx playwright test --project=firefox",
+    "test:webkit": "npx playwright test --project=webkit",
+    "test:headed": "npx playwright test --headed",
+    "test:debug": "npx playwright test --debug",
+    "test:login": "npx playwright test tests/login.spec.js",
+    "report": "npx playwright show-report",
+    "report:open": "npx playwright show-report playwright-report"
+  },
+  "keywords": ["playwright", "automation", "testing", "e2e", "pom"],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.58.2"
+  }
+}
